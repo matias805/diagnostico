@@ -210,9 +210,7 @@ body.flow-open{overflow:hidden}
     <h1>¿Qué tan preparada está tu empresa para la Ley 21.719?</h1>
     <p class="lead">Responde 38 preguntas agrupadas en 10 ámbitos. Cada respuesta actualiza el puntaje al instante y, al final, obtienes un listado priorizado de brechas con acciones sugeridas.</p>
     <div class="deadline" role="note">
-      <div class="days" id="days">–</div>
-      <p><strong id="daysText">días para la entrada en vigencia (1 de diciembre de 2026).</strong>
-        <small>Existe un proyecto de ley en el Senado que propone postergar la vigencia al 1 de diciembre de 2027. Mientras no se apruebe y publique, la fecha legal sigue siendo el 1 de diciembre de 2026.</small></p>
+      <p>La reforma de la Ley N.º 21.719 entra en vigor el 15 de octubre de 2027 (Ley N.º 21.855, Diario Oficial de 23 de noviembre de 2026). Hasta esa fecha rige la Ley N.º 19.628 en su texto actual. Este diagnóstico es orientativo, no constituye asesoría legal ni certifica cumplimiento.</p>
     </div>
     <div class="company" aria-label="Datos de la empresa">
       <label>Empresa<input id="c-nombre" type="text" autocomplete="organization" placeholder="Razón social o nombre"></label>
@@ -499,14 +497,6 @@ function initCompany(){
   if(!state.company.fecha){ const t=new Date(); const iso=new Date(t.getTime()-t.getTimezoneOffset()*60000).toISOString().slice(0,10); document.getElementById("c-fecha").value=iso; state.company.fecha=iso; }
 }
 
-function countdown(){
-  const target = new Date("2026-12-01T00:00:00-03:00");
-  const diff = Math.ceil((target - new Date())/86400000);
-  const el = document.getElementById("days"), tx = document.getElementById("daysText");
-  if(diff>0){ el.textContent = diff; tx.textContent = (diff===1?"día":"días")+" para la entrada en vigencia (1 de diciembre de 2026)."; }
-  else { el.textContent = "✓"; tx.textContent = "La Ley 21.719 está en vigencia desde el 1 de diciembre de 2026, salvo que se haya aprobado su postergación."; }
-}
-
 document.getElementById("printBtn").addEventListener("click", ()=>window.print());
 document.getElementById("resetBtn").addEventListener("click", ()=>{
   if(!confirm("¿Borrar todas las respuestas y datos de la empresa de este navegador?")) return;
@@ -669,7 +659,7 @@ function initFlow(){
   f.elements.namedItem("interes").addEventListener("change", ()=>{ interesTocado = true; });
 }
 
-load(); render(); initCompany(); countdown(); update(); initFlow();
+load(); render(); initCompany(); update(); initFlow();
 </script>
 </body>
 </html>
